@@ -1,0 +1,202 @@
+{
+  "dataset_path": "C:\\Users\\dell\\Desktop\\Credit card transaction hcl project\\Credit_Card_Fraud_Analysis\\dataset\\raw\\fraudTrain.csv",
+  "total_rows": 1048575,
+  "total_columns_raw": 25,
+  "date_range_start": "2019-01-01 00:00:18",
+  "date_range_end": "2020-03-10 16:08:50",
+  "trailing_empty_columns": [
+    "Unnamed: 23",
+    "6006"
+  ],
+  "missing_summary": [
+    {
+      "column": "Unnamed: 0",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "trans_date_trans_time",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "cc_num",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "merchant",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "category",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "amt",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "first",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "last",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "gender",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "street",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "city",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "state",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "zip",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "lat",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "long",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "city_pop",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "job",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "dob",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "trans_num",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "unix_time",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "merch_lat",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "merch_long",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "is_fraud",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "Unnamed: 23",
+      "dtype": "float64",
+      "missing_count": 1048575,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "6006",
+      "dtype": "float64",
+      "missing_count": 1048575,
+      "missing_pct": 100.0
+    }
+  ],
+  "duplicates": {
+    "exact_row_duplicates": 0,
+    "trans_num_duplicates": 0,
+    "near_duplicates_same_minute": 0,
+    "near_duplicates_card_merchant_amt": 312,
+    "near_duplicate_fraud_rate_pct": 0.0
+  },
+  "timestamps_and_dates": {
+    "invalid_trans_date_trans_time": 0,
+    "invalid_unix_time": 0,
+    "unix_epoch_offset_days": {
+      "2556": 924311,
+      "2557": 124264
+    },
+    "naive_two_digit_dob_future_bug_rows": 358189,
+    "invalid_dob_after_century_pivot": 0,
+    "midnight_boundary_burst_cases_60m": 2752,
+    "midnight_boundary_burst_frauds": 104
+  },
+  "inconsistencies_and_validation": {
+    "unique_cc_num_raw_float": 943,
+    "unique_cardholders_composite": 965,
+    "cc_num_excel_rounding_collisions": 22,
+    "merchant_fraud_prefix_rows": 1048575,
+    "columns_with_outer_whitespace": [],
+    "non_positive_amount_rows": 0,
+    "invalid_latitude_rows": 0,
+    "invalid_longitude_rows": 0,
+    "amount_min": 1.0,
+    "amount_median": 47.45,
+    "amount_mean": 70.28,
+    "amount_max": 28948.9
+  },
+  "class_imbalance": {
+    "legitimate_count": 1042569,
+    "fraud_count": 6006,
+    "fraud_percentage": 0.5728,
+    "imbalance_ratio_legit_to_fraud": 173.59
+  }
+}

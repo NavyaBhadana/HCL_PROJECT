@@ -1,0 +1,16 @@
+# Raw & large processed CSVs (download/generate via run_pipeline.py)
+dataset/raw/*.csv
+dataset/processed/*.csv
+
+# Python caches & notebook checkpoints
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

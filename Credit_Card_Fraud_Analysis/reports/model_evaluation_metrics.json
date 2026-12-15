@@ -1,0 +1,90 @@
+{
+  "total_transactions": 1048575,
+  "total_actual_fraud": 6006,
+  "baseline_fraud_rate": 0.005728,
+  "detector_metrics": [
+    {
+      "detector": "R1: High-Value Unusual Tx",
+      "flagged_count": 29685,
+      "flag_rate_pct": 2.831,
+      "tp": 4076,
+      "fp": 25609,
+      "fn": 1930,
+      "tn": 1016960,
+      "precision": 0.1373,
+      "recall": 0.6787,
+      "f1_score": 0.2284,
+      "false_positive_rate": 0.024563,
+      "lift_over_baseline": 23.97
+    },
+    {
+      "detector": "R2: Short-Interval Velocity",
+      "flagged_count": 9364,
+      "flag_rate_pct": 0.893,
+      "tp": 1070,
+      "fp": 8294,
+      "fn": 4936,
+      "tn": 1034275,
+      "precision": 0.1143,
+      "recall": 0.1782,
+      "f1_score": 0.1392,
+      "false_positive_rate": 0.007955,
+      "lift_over_baseline": 19.95
+    },
+    {
+      "detector": "R3: Late-Night / Midnight Behavior",
+      "flagged_count": 7283,
+      "flag_rate_pct": 0.6946,
+      "tp": 3542,
+      "fp": 3741,
+      "fn": 2464,
+      "tn": 1038828,
+      "precision": 0.4863,
+      "recall": 0.5897,
+      "f1_score": 0.5331,
+      "false_positive_rate": 0.003588,
+      "lift_over_baseline": 84.91
+    },
+    {
+      "detector": "ML: Isolation Forest",
+      "flagged_count": 8389,
+      "flag_rate_pct": 0.8,
+      "tp": 2125,
+      "fp": 6264,
+      "fn": 3881,
+      "tn": 1036305,
+      "precision": 0.2533,
+      "recall": 0.3538,
+      "f1_score": 0.2952,
+      "false_positive_rate": 0.006008,
+      "lift_over_baseline": 44.22
+    },
+    {
+      "detector": "Combined Hybrid Fraud Flag",
+      "flagged_count": 13262,
+      "flag_rate_pct": 1.2648,
+      "tp": 3939,
+      "fp": 9323,
+      "fn": 2067,
+      "tn": 1033246,
+      "precision": 0.297,
+      "recall": 0.6558,
+      "f1_score": 0.4089,
+      "false_positive_rate": 0.008942,
+      "lift_over_baseline": 51.86
+    }
+  ],
+  "ranking_metrics": {
+    "isolation_forest_roc_auc": 0.9155,
+    "isolation_forest_pr_auc": 0.1444,
+    "hybrid_score_roc_auc": 0.928,
+    "hybrid_score_pr_auc": 0.4322,
+    "random_baseline_pr_auc": 0.005728
+  },
+  "midnight_boundary_evaluation": {
+    "cross_midnight_60m_total": 2752,
+    "cross_midnight_60m_actual_fraud": 104,
+    "cross_midnight_60m_flagged": 354,
+    "cross_midnight_60m_recall": 0.7596
+  }
+}

@@ -1,0 +1,138 @@
+// =============================================================================
+// File: dax_measures.dax
+// Purpose: Production DAX Measures for Credit Card Fraud Analysis Dashboard
+// Model: FACT_TRANSACTIONS joined to DIM_CARDHOLDER, DIM_MERCHANT, DIM_DATE,
+//        DIM_TIME, and BRIDGE_TRANSACTION_RULE_HITS -> DIM_DETECTION_RULE
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. Core Volume & Financial Measures
+// -----------------------------------------------------------------------------
+Total Transactions =
+COUNTROWS( 'fact_transactions' )
+
+Total Spend ($) =
+SUM( 'fact_transactions'[amount] )
+
+Average Transaction Amount ($) =
+AVERAGE( 'fact_transactions'[amount] )
+
+Total Actual Fraud Transactions =
+CALCULATE(
+    COUNTROWS( 'fact_transactions' ),
+    'fact_transactions'[is_fraud_actual] = 1
+)
+
+Actual Fraud Rate (%) =
+DIVIDE( [Total Actual Fraud Transactions], [Total Transactions], 0 )
+
+Actual Fraud Exposure ($) =
+CALCULATE(
+    SUM( 'fact_transactions'[amount] ),
+    'fact_transactions'[is_fraud_actual] = 1
+)
+
+// -----------------------------------------------------------------------------
+// 2. Detection & Confusion Matrix Measures
+// -----------------------------------------------------------------------------
+Total Flagged Transactions =
+CALCULATE(
+    COUNTROWS( 'fact_transactions' ),
+    'fact_transactions'[is_fraud_flagged] = 1
+)
+
+Flagged Rate (%) =
+DIVIDE( [Total Flagged Transactions], [Total Transactions], 0 )
+
+True Positives (TP) =
+CALCULATE(
+    COUNTROWS( 'fact_transactions' ),
+    'fact_transactions'[is_fraud_flagged] = 1,
+    'fact_transactions'[is_fraud_actual] = 1
+)
+
+False Positives (FP) =
+CALCULATE(
+    COUNTROWS( 'fact_transactions' ),
+    'fact_transactions'[is_fraud_flagged] = 1,
+    'fact_transactions'[is_fraud_actual] = 0
+)
+
+False Negatives (FN) =
+CALCULATE(
+    COUNTROWS( 'fact_transactions' ),
+    'fact_transactions'[is_fraud_flagged] = 0,
+    'fact_transactions'[is_fraud_actual] = 1
+)
+
+True Negatives (TN) =
+CALCULATE(
+    COUNTROWS( 'fact_transactions' ),
+    'fact_transactions'[is_fraud_flagged] = 0,
+    'fact_transactions'[is_fraud_actual] = 0
+)
+
+// -----------------------------------------------------------------------------
+// 3. Imbalance-Aware Evaluation KPIs
+// -----------------------------------------------------------------------------
+Fraud Detection Rate (Recall) =
+DIVIDE( [True Positives (TP)], [Total Actual Fraud Transactions], 0 )
+
+Precision =
+DIVIDE( [True Positives (TP)], [Total Flagged Transactions], 0 )
+
+F1 Score =
+VAR _P = [Precision]
+VAR _R = [Fraud Detection Rate (Recall)]
+RETURN
+DIVIDE( 2 * _P * _R, _P + _R, 0 )
+
+False Positive Rate (FPR) =
+VAR _ActualLegit = [True Negatives (TN)] + [False Positives (FP)]
+RETURN
+DIVIDE( [False Positives (FP)], _ActualLegit, 0 )
+
+Prevented Fraud Amount ($) =
+CALCULATE(
+    SUM( 'fact_transactions'[amount] ),
+    'fact_transactions'[is_fraud_flagged] = 1,
+    'fact_transactions'[is_fraud_actual] = 1
+)
+
+Missed Fraud Loss ($) =
+CALCULATE(
+    SUM( 'fact_transactions'[amount] ),
+    'fact_transactions'[is_fraud_flagged] = 0,
+    'fact_transactions'[is_fraud_actual] = 1
+)
+
+// -----------------------------------------------------------------------------
+// 4. Rule-Wise Slicer & Midnight-Boundary Measures
+// -----------------------------------------------------------------------------
+Rule Flagged Transactions =
+DISTINCTCOUNT( 'bridge_transaction_rule_hits'[transaction_id] )
+
+Rule True Positives =
+CALCULATE(
+    DISTINCTCOUNT( 'bridge_transaction_rule_hits'[transaction_id] ),
+    FILTER(
+        'fact_transactions',
+        'fact_transactions'[is_fraud_actual] = 1
+    )
+)
+
+Rule Precision (%) =
+DIVIDE( [Rule True Positives], [Rule Flagged Transactions], 0 )
+
+Midnight Crossing Bursts (60m) =
+CALCULATE(
+    COUNTROWS( 'fact_transactions' ),
+    'fact_transactions'[crosses_midnight_60m] = 1
+)
+
+Midnight Crossing Frauds =
+CALCULATE(
+    COUNTROWS( 'fact_transactions' ),
+    'fact_transactions'[crosses_midnight_60m] = 1,
+    'fact_transactions'[is_fraud_actual] = 1
+)
